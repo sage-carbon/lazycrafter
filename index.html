@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>懒人手工日志 · 原创纯网页微产品实验室</title>
+  <style>
+    :root {
+      --bg: #f5f3ee;
+      --surface: #ffffff;
+      --ink: #17202a;
+      --muted: #5a6674;
+      --border: #ddd7cb;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 28px 18px 56px; }
+    header { padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; }
+    .sub { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: var(--accent); }
+    .tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .card h2 { margin: 0; font-size: 17px; line-height: 1.4; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
+    .go { font-size: 13px; font-weight: 700; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>懒人手工日志 · 作品墙</h1>
+      <p class="sub">每隔两天随手造一个免安装纯网页小玩意：替掉烦人的收费软件，算清生活糊涂账，顺手做点好玩的小实验。</p>
+    </header>
+    <main class="grid">
+      <a class="card" href="./apps/001-elevator-sim/index.html">
+        <span class="tag">#001 · 机制沙盘</span>
+        <h2>30 层写字楼电梯调度模拟器</h2>
+        <p>为什么早高峰永远等不到电梯？同源随机客流双楼 PK，现场对比「传统上下键」「高峰分区停靠」「目的层派梯」的真实等待时长与满载甩站。</p>
+        <span class="go">打开直接玩 →</span>
+      </a>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "brand": "懒人手工日志",
+  "version": 1,
+  "items": [
+    {
+      "issue": "001",
+      "slug": "001-elevator-sim",
+      "title": "30 层写字楼电梯调度模拟器",
+      "category": "生活算账与机制沙盘",
+      "audience": "都市上班族",
+      "mechanism": "离散事件仿真 + 4 种电梯派梯算法同源客流双楼 PK",
+      "path": "./apps/001-elevator-sim/index.html",
+      "created_at": "2026-12-25",
+      "status": "ready"
+    }
+  ]
+}

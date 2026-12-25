@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>#001 30 层写字楼电梯调度模拟器 · 懒人手工日志</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <a class="issue-pill" href="../../index.html" title="返回懒人手工日志作品墙">懒人手工 #001</a>
+        <h1 class="brand-title">30 层写字楼电梯调度模拟器</h1>
+      </div>
+      <div class="clock-badge">
+        <span id="clockDot" class="clock-dot"></span>
+        <span id="simClock">08:50:00</span>
+        <span style="color: var(--muted); font-weight: 500;" id="simElapsed">已运行 0m 00s</span>
+      </div>
+    </header>
+
+    <section class="controls-band" aria-label="仿真控制栏">
+      <div class="control-group">
+        <div class="seg" id="modeSeg" role="group" aria-label="视图模式">
+          <button type="button" data-mode="pk" class="active">双楼同屏 PK</button>
+          <button type="button" data-mode="single">单楼精看</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="seg" id="scenarioSeg" role="group" aria-label="客流时段">
+          <button type="button" data-scenario="morning" class="active">早高峰</button>
+          <button type="button" data-scenario="lunch">午高峰</button>
+          <button type="button" data-scenario="evening">晚高峰</button>
+          <button type="button" data-scenario="offpeak">平峰</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="seg" id="speedSeg" role="group" aria-label="倍速">
+          <button type="button" data-speed="1">1×</button>
+          <button type="button" data-speed="6" class="active">6×</button>
+          <button type="button" data-speed="15">15×</button>
+          <button type="button" data-speed="30">30×</button>
+        </div>
+        <button type="button" id="playPauseBtn" class="icon-btn" title="暂停 / 继续" aria-label="暂停或继续">
+          <svg id="pauseIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="8" y1="5" x2="8" y2="19"/><line x1="16" y1="5" x2="16" y2="19"/></svg>
+          <svg id="playIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none"><polygon points="6,4 20,12 6,20"/></svg>
+        </button>
+        <button type="button" id="resetBtn" class="icon-btn" title="重置本轮同源种子" aria-label="重置仿真">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+        </button>
+      </div>
+
+      <div class="control-group">
+        <label class="slider-wrap" title="每分钟新到达乘客数">
+          <span class="control-label">客流</span>
+          <input type="range" id="rateSlider" min="18" max="90" step="2" value="56" />
+          <span class="slider-val" id="rateVal">56人/分</span>
+        </label>
+        <label class="slider-wrap" title="电梯井道数量">
+          <span class="control-label">梯数</span>
+          <input type="range" id="shaftSlider" min="4" max="8" step="1" value="6" />
+          <span class="slider-val" id="shaftVal">6 台</span>
+        </label>
+        <button type="button" id="burstBtn" class="action-btn" title="在 1F 大堂立刻涌入 15 名乘客">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          1F 涌入 15 人
+        </button>
+      </div>
+    </section>
+
+    <section id="pkVerdictBar" class="pk-verdict-bar">
+      <div>
+        <span class="verdict-headline" id="verdictText">同源客流 PK 运行中…</span>
+        <span class="verdict-pill" id="verdictDelta">同步发车</span>
+      </div>
+      <div class="legend-inline">
+        <span class="legend-item"><span class="swatch" style="background:#0f766e"></span>等待 &lt;30s / 宽松</span>
+        <span class="legend-item"><span class="swatch" style="background:#d97706"></span>30–75s / 拥挤</span>
+        <span class="legend-item"><span class="swatch" style="background:#dc2626"></span>&gt;75s / 满载甩站</span>
+      </div>
+    </section>
+
+    <main id="towersGrid" class="towers-grid">
+      <!-- Tower A -->
+      <section class="tower-panel" id="panelA">
+        <div class="tower-header">
+          <div class="tower-tag-wrap">
+            <span class="tower-badge a">A</span>
+            <select id="algoSelectA" class="algo-select" aria-label="A 塔调度算法">
+              <option value="naive">就近傻瓜派梯</option>
+              <option value="scan" selected>传统上下键 (SCAN)</option>
+              <option value="zoned">高峰分区停靠</option>
+              <option value="dcs">目的层派梯 (DCS)</option>
+            </select>
+          </div>
+          <span class="tower-subtitle" id="subA">顺路扫楼 · 点任意楼层加人</span>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-cell"><div class="kpi-k">平均等待</div><div class="kpi-v" id="kAvgA">0.0s</div></div>
+          <div class="kpi-cell"><div class="kpi-k">P90 煎熬</div><div class="kpi-v" id="kP90A">0.0s</div></div>
+          <div class="kpi-cell"><div class="kpi-k">满载甩站</div><div class="kpi-v" id="kBypA">0</div></div>
+          <div class="kpi-cell"><div class="kpi-k">运力 (人/h)</div><div class="kpi-v" id="kTptA">0</div></div>
+        </div>
+        <div class="canvas-stage" id="stageA">
+          <canvas id="canvasA"></canvas>
+        </div>
+      </section>
+
+      <!-- Tower B (PK Mode) -->
+      <section class="tower-panel" id="panelB">
+        <div class="tower-header">
+          <div class="tower-tag-wrap">
+            <span class="tower-badge b">B</span>
+            <select id="algoSelectB" class="algo-select" aria-label="B 塔调度算法">
+              <option value="naive">就近傻瓜派梯</option>
+              <option value="scan">传统上下键 (SCAN)</option>
+              <option value="zoned">高峰分区停靠</option>
+              <option value="dcs" selected>目的层派梯 (DCS)</option>
+            </select>
+          </div>
+          <span class="tower-subtitle" id="subB">厅外先刷目标层 · 同源客流</span>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-cell"><div class="kpi-k">平均等待</div><div class="kpi-v" id="kAvgB">0.0s</div></div>
+          <div class="kpi-cell"><div class="kpi-k">P90 煎熬</div><div class="kpi-v" id="kP90B">0.0s</div></div>
+          <div class="kpi-cell"><div class="kpi-k">满载甩站</div><div class="kpi-v" id="kBypB">0</div></div>
+          <div class="kpi-cell"><div class="kpi-k">运力 (人/h)</div><div class="kpi-v" id="kTptB">0</div></div>
+        </div>
+        <div class="canvas-stage" id="stageB">
+          <canvas id="canvasB"></canvas>
+        </div>
+      </section>
+
+      <!-- Single-mode Live Car Telemetry Inspector -->
+      <aside class="inspector-panel hidden" id="singleInspector">
+        <h2 class="inspector-title">各井道实时载客与停靠</h2>
+        <table class="car-table">
+          <thead>
+            <tr>
+              <th>梯号</th>
+              <th>楼层</th>
+              <th>载客</th>
+              <th>停靠</th>
+            </tr>
+          </thead>
+          <tbody id="carTableBody"></tbody>
+        </table>
+        <div style="font-size:12px; color:var(--muted); border-top:1px solid var(--border); padding-top:10px;" id="algoSummaryBox"></div>
+      </aside>
+    </main>
+
+    <section class="trend-band">
+      <div class="trend-head">
+        <h2 class="trend-title">实时平均等待时长曲线（秒）</h2>
+        <div class="legend-inline" id="trendLegend">
+          <span class="legend-item"><span class="swatch" style="background:#c26a08"></span><span id="legA">A 塔：传统 SCAN</span></span>
+          <span class="legend-item" id="legBWrap"><span class="swatch" style="background:#0f766e"></span><span id="legB">B 塔：目的层派梯</span></span>
+        </div>
+      </div>
+      <div class="trend-canvas-wrap">
+        <canvas id="trendCanvas"></canvas>
+      </div>
+    </section>
+
+    <footer class="lab-footer">
+      <span>懒人手工日志 · 纯浏览器离散事件仿真（零后端 / 同源随机种子公平 PK）</span>
+      <a href="../../index.html">查看实验室全部作品 →</a>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
