@@ -3,6 +3,17 @@
   "version": 1,
   "items": [
     {
+      "issue": "002",
+      "slug": "002-cafe-survival-sim",
+      "title": "社区 40㎡ 咖啡馆/小店现金流生死沙盘",
+      "category": "生活算账",
+      "audience": "想辞职开小店的都市打工人",
+      "mechanism": "12 个月 360 天逐日现金流与权责利润双账仿真 + 外卖 22% 扣点与 T+7 账期 + 季付房租脉冲 + 4 路线同源压测",
+      "path": "./apps/002-cafe-survival-sim/index.html",
+      "created_at": "2026-12-27",
+      "status": "ready"
+    },
+    {
       "issue": "001",
       "slug": "001-elevator-sim",
       "title": "30 层写字楼电梯调度模拟器",
