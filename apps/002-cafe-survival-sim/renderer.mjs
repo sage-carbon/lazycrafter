@@ -507,22 +507,26 @@ export function drawCafeDiorama(canvas, snap, animT = 0) {
 
   if (isBankrupt) {
     ctx.save();
-    ctx.translate(w / 2, interiorTop + interiorH * 0.46);
+    const stampX = compact ? w * 0.61 : w * 0.56;
+    const stampY = compact ? interiorTop + interiorH * 0.62 : interiorTop + interiorH * 0.48;
+    const sw = compact ? 182 : 228;
+    const sh = compact ? 46 : 54;
+    ctx.translate(stampX, stampY);
     ctx.rotate(-0.07);
     ctx.fillStyle = "#fde7e4";
     ctx.strokeStyle = "#cf463e";
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.roundRect(-118, -28, 236, 56, 10);
+    ctx.roundRect(-sw / 2, -sh / 2, sw, sh, 10);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = "#b52f28";
-    ctx.font = `900 ${compact ? 15 : 18}px "PingFang SC", sans-serif`;
+    ctx.font = `900 ${compact ? 14 : 18}px "PingFang SC", sans-serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(`第 ${snap.bankruptMonth} 个月现金断链`, 0, -6);
-    ctx.font = `700 11px "PingFang SC", sans-serif`;
-    ctx.fillText("旺铺转让 · 装修与转让费成沉没成本", 0, 14);
+    ctx.fillText(`第 ${snap.bankruptMonth} 个月现金断链`, 0, compact ? -7 : -6);
+    ctx.font = `700 ${compact ? 9.5 : 11}px "PingFang SC", sans-serif`;
+    ctx.fillText("旺铺转让 · 装修与转让费成沉没成本", 0, compact ? 11 : 14);
     ctx.restore();
   }
 
@@ -688,9 +692,9 @@ export function drawCashflowChart(canvas, snap, benchmarkRows = [], showCompare 
 
   ctx.fillStyle = "#cf463e";
   ctx.font = `800 10.5px "PingFang SC", sans-serif`;
-  ctx.textAlign = "left";
+  ctx.textAlign = "right";
   ctx.textBaseline = "bottom";
-  ctx.fillText("¥0 断链死亡红线", padL + 6, yZero - 3);
+  ctx.fillText("¥0 断链死亡红线", padL + plotW - 6, yZero - 4);
 
   // Optional 4-preset comparison overlay lines
   if (showCompare && benchmarkRows.length > 0) {
@@ -757,7 +761,7 @@ export function drawCashflowChart(canvas, snap, benchmarkRows = [], showCompare 
   ctx.font = `800 ${compact ? 10.5 : 11.5}px "PingFang SC", sans-serif`;
   const tw = ctx.measureText(tagText).width + 14;
   const tagX = Math.max(padL + 4, Math.min(padL + plotW - tw - 4, lx - tw / 2));
-  const tagY = ly < padT + 28 ? ly + 10 : ly - 26;
+  const tagY = snap.bankrupt ? Math.min(padT + plotH - 22, ly + 8) : ly < padT + 28 ? ly + 10 : ly - 26;
   ctx.fillStyle = snap.bankrupt ? "#cf463e" : "#3b2719";
   ctx.beginPath();
   ctx.roundRect(tagX, tagY, tw, 20, 6);
