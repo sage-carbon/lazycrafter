@@ -1,18 +1,23 @@
 :root {
-  --bg: #f5f3ee;
-  --surface: #ffffff;
-  --surface-alt: #f0ede6;
-  --ink: #17202a;
-  --muted: #5a6674;
-  --border: #ddd7cb;
-  --border-strong: #c8c0b2;
-  --accent: #0f766e;
-  --accent-soft: #e6f4f1;
-  --amber: #c26a08;
-  --amber-soft: #fef3e2;
-  --danger: #c82829;
-  --danger-soft: #fdecec;
-  --slate: #2b3a4a;
+  --bg: #e7f1e3;
+  --surface: #fffbf0;
+  --surface-alt: #f3e8d2;
+  --ink: #3b2719;
+  --muted: #765c47;
+  --wood: #8f5b38;
+  --wood-dark: #6b4125;
+  --wood-light: #dfbe93;
+  --border: #d9c29f;
+  --border-strong: #b48a5e;
+  --accent: #3a8b5c;
+  --accent-dark: #286843;
+  --accent-soft: #dff3e4;
+  --amber: #cf7a1b;
+  --amber-soft: #fff0cb;
+  --honey: #f3be4b;
+  --danger: #cf463e;
+  --danger-soft: #fde7e4;
+  --sky: #5596c7;
 }
 
 * {
@@ -23,9 +28,11 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(82, 130, 88, 0.14) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14px;
   line-height: 1.5;
   letter-spacing: 0;
@@ -45,8 +52,11 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 2.5px solid var(--wood);
+  box-shadow: inset 0 2px 0 #fffdf7, 0 4px 0 #c9b597;
 }
 
 .brand-block {
@@ -59,13 +69,15 @@ body {
 .issue-pill {
   display: inline-flex;
   align-items: center;
-  height: 24px;
-  padding: 0 8px;
-  border-radius: 4px;
-  background: var(--ink);
-  color: #f8fafc;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fffef9;
+  border: 2px solid var(--accent-dark);
+  box-shadow: 0 2px 0 var(--accent-dark);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   text-decoration: none;
@@ -83,13 +95,13 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 2px solid var(--border-strong);
   font-variant-numeric: tabular-nums;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink);
 }
 
@@ -111,8 +123,12 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 14px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 3px 0 #cdb89a;
 }
 
 .control-group {
@@ -132,10 +148,10 @@ body {
 .seg {
   display: inline-flex;
   background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 2px;
-  gap: 2px;
+  border: 2px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
 }
 
 .seg button {
@@ -143,9 +159,9 @@ body {
   background: transparent;
   color: var(--muted);
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   padding: 5px 10px;
-  border-radius: 4px;
+  border-radius: 7px;
   cursor: pointer;
   white-space: nowrap;
   transition: background 0.12s ease, color 0.12s ease;
@@ -156,9 +172,9 @@ body {
 }
 
 .seg button.active {
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: 0 1px 2px rgba(23, 32, 42, 0.08);
+  background: var(--accent);
+  color: #fffef9;
+  box-shadow: 0 2px 0 var(--accent-dark);
 }
 
 .icon-btn {
@@ -167,16 +183,23 @@ body {
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
+  border-radius: 9px;
+  border: 2px solid var(--border-strong);
   background: var(--surface);
+  box-shadow: 0 2px 0 var(--border-strong);
   color: var(--ink);
   cursor: pointer;
   padding: 0;
 }
 
+.icon-btn:active,
+.action-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
 .icon-btn:hover {
-  border-color: var(--border-strong);
+  border-color: var(--wood);
   background: var(--surface-alt);
 }
 
@@ -185,28 +208,29 @@ body {
   align-items: center;
   gap: 6px;
   height: 32px;
-  padding: 0 11px;
-  border-radius: 6px;
-  border: 1px solid #d97706;
-  background: var(--amber-soft);
-  color: #9a4d04;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 2px solid #b56513;
+  background: var(--honey);
+  box-shadow: 0 3px 0 #b56513;
+  color: #46260b;
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .action-btn:hover {
-  background: #fde6c4;
+  background: #f8ca63;
 }
 
 .slider-wrap {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  background: var(--surface-alt);
+  border: 2px solid var(--border-strong);
+  border-radius: 9px;
   padding: 4px 10px;
   height: 32px;
 }
@@ -235,10 +259,11 @@ body {
   justify-content: space-between;
   gap: 8px 14px;
   margin-top: 12px;
-  padding: 8px 12px;
-  border-radius: 6px;
+  padding: 9px 14px;
+  border-radius: 12px;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 3px 0 #cdb89a;
   font-size: 13px;
 }
 
@@ -305,8 +330,9 @@ body {
 
 .tower-panel {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border: 2.5px solid var(--wood);
+  border-radius: 14px;
+  box-shadow: 0 5px 0 #c6b090;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -319,8 +345,8 @@ body {
   justify-content: space-between;
   gap: 8px;
   padding: 10px 12px;
-  border-bottom: 1px solid var(--border);
-  background: #faf9f6;
+  border-bottom: 2px solid var(--border);
+  background: var(--surface-alt);
 }
 
 .tower-tag-wrap {
@@ -333,12 +359,13 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
   font-size: 12px;
   font-weight: 800;
   color: #ffffff;
+  border: 1.5px solid rgba(59, 39, 25, 0.25);
 }
 
 .tower-badge.a {
@@ -351,8 +378,8 @@ body {
 
 .algo-select {
   height: 30px;
-  border-radius: 6px;
-  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  border: 2px solid var(--border-strong);
   background: var(--surface);
   color: var(--ink);
   font-size: 13px;
@@ -416,9 +443,9 @@ body {
 .canvas-stage {
   position: relative;
   width: 100%;
-  height: 540px;
+  height: 560px;
   cursor: crosshair;
-  background: #fcfbf8;
+  background: #dff0fa;
 }
 
 .canvas-stage canvas {
@@ -430,8 +457,9 @@ body {
 /* Single Mode Side Inspector */
 .inspector-panel {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border: 2.5px solid var(--wood);
+  border-radius: 14px;
+  box-shadow: 0 5px 0 #c6b090;
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -492,8 +520,9 @@ body {
 .trend-band {
   margin-top: 14px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border: 2.5px solid var(--wood);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 #c6b090;
   padding: 12px 14px;
 }
 

@@ -6,49 +6,62 @@
   <title>懒人手工日志 · 原创纯网页微产品实验室</title>
   <style>
     :root {
-      --bg: #f5f3ee;
-      --surface: #ffffff;
-      --ink: #17202a;
-      --muted: #5a6674;
-      --border: #ddd7cb;
-      --accent: #0f766e;
-      --accent-soft: #e6f4f1;
+      --bg: #e7f1e3;
+      --surface: #fffbf0;
+      --ink: #3b2719;
+      --muted: #765c47;
+      --wood: #8f5b38;
+      --border: #d9c29f;
+      --accent: #3a8b5c;
+      --accent-soft: #dff3e4;
+      --honey: #f3be4b;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(82, 130, 88, 0.14) 1.2px, transparent 1.2px);
+      background-size: 16px 16px;
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       line-height: 1.6;
     }
     .wrap { max-width: 960px; margin: 0 auto; padding: 28px 18px 56px; }
-    header { padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    header {
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 2.5px solid var(--wood);
+      box-shadow: 0 5px 0 #c6b090;
+      margin-bottom: 22px;
+    }
     h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; }
     .sub { margin: 0; color: var(--muted); font-size: 14.5px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border: 2.5px solid var(--wood);
+      border-radius: 14px;
+      box-shadow: 0 4px 0 #c6b090;
       padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       text-decoration: none;
       color: inherit;
-      transition: border-color 0.15s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
-    .card:hover { border-color: var(--accent); }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
     .tag {
       display: inline-block;
       align-self: flex-start;
       font-size: 12px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--honey);
+      color: #46260b;
+      border: 1.5px solid #b56513;
     }
     .card h2 { margin: 0; font-size: 17px; line-height: 1.4; }
     .card p { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }

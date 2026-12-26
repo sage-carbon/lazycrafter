@@ -215,8 +215,8 @@ function bindFloorClick(canvas) {
   canvas.addEventListener("click", (e) => {
     const rect = canvas.getBoundingClientRect();
     const y = e.clientY - rect.top;
-    const usableH = rect.height - 40;
-    const frac = (y - 26) / usableH;
+    const usableH = rect.height - 56;
+    const frac = (y - 40) / usableH;
     const floor = Math.max(1, Math.min(FLOORS, FLOORS - Math.floor(frac * FLOORS)));
     simA.spawnBurst(floor, 5);
     simB.spawnBurst(floor, 5);
@@ -243,8 +243,8 @@ function frame(now) {
     state.pulses = state.pulses.filter((p) => now - p.t < 750);
   }
 
-  renderTower(canvasA, simA, "#c26a08", state.pulses);
-  if (state.mode === "pk") renderTower(canvasB, simB, "#0f766e", state.pulses);
+  renderTower(canvasA, simA, "#cf7a1b", state.pulses);
+  if (state.mode === "pk") renderTower(canvasB, simB, "#3a8b5c", state.pulses);
 
   uiTick++;
   if (uiTick % 6 === 0) {
