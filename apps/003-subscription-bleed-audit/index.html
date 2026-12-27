@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>懒人手工 · #003 隐形自动续费“吸血”体检表</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <a class="issue-pill" href="../../index.html">懒人手工 · #003</a>
+        <h1 class="brand-title">隐形自动续费“吸血”体检表</h1>
+      </div>
+      <div id="verdictBadge" class="verdict-badge danger">重度失血 · 藏着 6 个僵尸会员</div>
+    </header>
+
+    <section class="control-bar">
+      <div class="preset-group" id="presetGroup">
+        <button type="button" class="btn active" data-preset="default_worker">打工人标准账单</button>
+        <button type="button" class="btn" data-preset="ai_heavy">AI 效率重度党</button>
+        <button type="button" class="btn" data-preset="video_hoarder">追剧追综全家桶</button>
+        <button type="button" class="btn" data-preset="minimal_clean">断舍离清醒版</button>
+      </div>
+      <div class="action-group">
+        <button type="button" id="btnCutZombies" class="btn btn-primary">✂ 一键砍僵尸</button>
+        <button type="button" id="btnExportCard" class="btn btn-sky btn-sm">🖼 导出体检图</button>
+        <button type="button" id="btnRestoreAll" class="btn btn-sm">↺ 恢复全部</button>
+      </div>
+    </section>
+
+    <div id="presetTagline" class="tagline-banner"></div>
+
+    <main class="workbench">
+      <div class="left-col">
+        <section class="panel" id="dioramaPanel">
+          <div class="panel-head">
+            <h2 class="panel-title">荷包体检小屋 · 自动续费失血实况</h2>
+            <span id="dioramaSub" class="panel-sub">纯本地离线账本 · 零上传</span>
+          </div>
+          <div class="canvas-box diorama-box">
+            <canvas id="walletCanvas"></canvas>
+          </div>
+          <div class="shock-row">
+            <button type="button" id="btnCutZombieAction" class="btn btn-primary btn-sm">✂ 砍掉僵尸会员</button>
+            <button type="button" id="btnCutBleedAction" class="btn btn-danger btn-sm">🔥 连重度流血一起砍</button>
+            <button type="button" id="btnSwitchDirect" class="btn btn-sm">🍎 去掉苹果内购溢价</button>
+          </div>
+        </section>
+
+        <section class="panel" id="calendarPanel">
+          <div class="panel-head">
+            <h2 class="panel-title">未来 12 个月扣费脉冲与 1–31 号热力日历</h2>
+            <span id="calendarSub" class="panel-sub"></span>
+          </div>
+          <div class="canvas-box calendar-box">
+            <canvas id="calendarCanvas"></canvas>
+          </div>
+        </section>
+
+        <section class="panel" id="comparePanel">
+          <div class="panel-head">
+            <h2 class="panel-title">4 套打工人账单横向体检成绩单</h2>
+            <span class="panel-sub">同按年化 3% 复利测算 5 年机会成本</span>
+          </div>
+          <table class="compare-table" id="compareTable">
+            <thead>
+              <tr>
+                <th>账单画像</th>
+                <th>年流血</th>
+                <th>5年复利</th>
+                <th>僵尸项</th>
+                <th>砍僵尸年省</th>
+              </tr>
+            </thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">单文件离线备份（可选口令 AES-256 加密）</h2>
+            <span class="panel-sub">自动存本机浏览器 · 可导 JSON 随身带走</span>
+          </div>
+          <div class="backup-bar">
+            <input type="password" id="backupPass" class="text-input" placeholder="留空明文 / 填口令加密" autocomplete="off" />
+            <button type="button" id="btnExportJson" class="btn btn-sm">💾 导出 JSON 账本</button>
+            <button type="button" id="btnImportJson" class="btn btn-sm">📂 导入恢复</button>
+            <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" />
+          </div>
+        </section>
+      </div>
+
+      <div class="right-col">
+        <section class="panel" id="kpiPanel">
+          <div class="kpi-grid" id="kpiGrid">
+            <div class="kpi-card highlight-danger" id="kpiAnnualCard">
+              <span class="kpi-label">当前年度流血总额</span>
+              <span class="kpi-value danger" id="kpiAnnual">¥3,595</span>
+              <span class="kpi-note" id="kpiAnnualNote">月均 ¥299.58</span>
+            </div>
+            <div class="kpi-card" id="kpiOppCard">
+              <span class="kpi-label">5 年复利机会成本</span>
+              <span class="kpi-value amber" id="kpiOpp5y">¥19,370</span>
+              <span class="kpi-note" id="kpiOppNote">本金 + 复利</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">僵尸白送 + 苹果溢价</span>
+              <span class="kpi-value danger" id="kpiZombie">6 项 · ¥1,860</span>
+              <span class="kpi-note" id="kpiAppleNote">含苹果税 ¥378/年</span>
+            </div>
+            <div class="kpi-card highlight-good" id="kpiSavedCard">
+              <span class="kpi-label">断舍离已止血（年/5年）</span>
+              <span class="kpi-value good" id="kpiSaved">¥0</span>
+              <span class="kpi-note" id="kpiSavedNote">点「一键砍僵尸」看立省</span>
+            </div>
+          </div>
+
+          <div class="yield-row">
+            <span id="equivTitle">这些钱每年等价于：</span>
+            <label style="display:inline-flex;align-items:center;gap:6px;">
+              <span>理财年化</span>
+              <input type="range" id="yieldSlider" min="0" max="8" step="0.5" value="3" />
+              <strong id="yieldLabel">3.0%</strong>
+            </label>
+          </div>
+          <div class="equiv-strip" id="equivStrip" style="margin-top:8px;"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">扣费品类拆解</h2>
+            <span id="channelSplitSub" class="panel-sub"></span>
+          </div>
+          <div class="bar-stack" id="catBar"></div>
+          <div class="legend-row" id="catLegend"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">34 项国内常见会员 · 点选即入账</h2>
+            <button type="button" id="btnToggleCustom" class="btn btn-sm">＋ 手动加一条</button>
+          </div>
+          <div class="catalog-filters" id="catalogFilters"></div>
+          <div class="catalog-grid" id="catalogGrid"></div>
+          <form id="customForm" class="custom-form hidden">
+            <input type="text" id="cfName" class="text-input" placeholder="名称，如 某修图VIP" required />
+            <input type="number" id="cfPrice" class="text-input" placeholder="每期金额(元)" min="1" step="0.1" value="25" required />
+            <select id="cfCycle" class="text-input">
+              <option value="monthly">连续包月</option>
+              <option value="yearly">连续包年</option>
+              <option value="quarterly">连续包季</option>
+              <option value="weekly">连续包周</option>
+            </select>
+            <select id="cfChannel" class="text-input">
+              <option value="微信免密">微信免密</option>
+              <option value="支付宝免密">支付宝免密</option>
+              <option value="苹果订阅">苹果订阅</option>
+              <option value="银行卡代扣">银行卡代扣</option>
+            </select>
+            <input type="number" id="cfUses" class="text-input" placeholder="年用几次" min="0" max="365" value="4" />
+            <button type="submit" class="btn btn-primary btn-sm">确认加入账本</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">逐项体检清单（调频次 · 砍吸血 · 查退订路径）</h2>
+            <span id="ledgerCountSub" class="panel-sub"></span>
+          </div>
+          <div class="ledger-list" id="ledgerList"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

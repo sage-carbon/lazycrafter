@@ -3,6 +3,17 @@
   "version": 1,
   "items": [
     {
+      "issue": "003",
+      "slug": "003-subscription-bleed-audit",
+      "title": "隐形自动续费“吸血”体检表（单文件离线账本）",
+      "category": "反会员工具",
+      "audience": "被视频/网盘/AI/修图免密代扣悄悄吸血的都市打工人",
+      "mechanism": "34 项国内常见订阅价目与退订路径库 + 31 号月底钳位 12×31 扣费热力日历 + 5 年精确月复利机会成本 + AES-256 离线 JSON 备份与省钱体检图导出",
+      "path": "./apps/003-subscription-bleed-audit/index.html",
+      "created_at": "2026-12-28",
+      "status": "ready"
+    },
+    {
       "issue": "002",
       "slug": "002-cafe-survival-sim",
       "title": "社区 40㎡ 咖啡馆/小店现金流生死沙盘",
