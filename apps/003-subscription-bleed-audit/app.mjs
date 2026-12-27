@@ -218,7 +218,7 @@ function renderLedgerList(report) {
     const cpuText = Number.isFinite(item.costPerUse) ? `单次 ${fmtRmb(item.costPerUse)}` : '全年0次';
     const baitTag =
       item.baitMultiplier && item.baitMultiplier >= 2
-        ? `<span class="pill pill-bleed">首月¥${item.firstPeriodPrice}→涨${item.baitMultiplier}倍</span>`
+        ? `<span class="pill pill-bleed">${item.cycle === 'weekly' ? '首周' : '首月'}¥${item.firstPeriodPrice}→涨${item.baitMultiplier}倍</span>`
         : '';
     const appleTag =
       item.appleTaxAnnual > 0
@@ -307,7 +307,6 @@ function renderCategoryBreakdown(report) {
 
   const chEntries = Object.entries(report.byChannel)
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 3)
     .map(([ch, amt]) => `${ch} ${fmtRmb(amt)}`);
   $('channelSplitSub').textContent = chEntries.join(' · ') || '暂无在扣项';
 }
