@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>如果光速只有每小时 5 公里？· 慢光速街道相对论实验</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="wood-card top-header">
+      <div class="awning-bar"></div>
+      <div class="header-row">
+        <div class="title-group">
+          <div class="eyebrow-row">
+            <span class="pill-issue">懒人手工 · #004</span>
+            <span class="pill-tag">狭义相对论光锥实算</span>
+          </div>
+          <h1>如果光速只有每小时 5 公里，你走在街上会看到什么？</h1>
+        </div>
+        <div class="header-actions">
+          <button id="btnSplit" class="btn btn-honey" type="button">双眼分屏对照</button>
+          <button id="btnLookBack" class="btn" type="button">回头向后看</button>
+          <button id="btnExport" class="btn btn-primary" type="button">导出实验成绩单</button>
+        </div>
+      </div>
+      <div id="presetStrip" class="preset-strip" role="group" aria-label="步行速度预设"></div>
+    </header>
+
+    <section class="stage-grid">
+      <div class="wood-card viewport-card">
+        <div class="canvas-frame">
+          <canvas id="streetCanvas" aria-label="慢光速小镇街道第一人称视口"></canvas>
+        </div>
+        <div class="viewport-toolbar">
+          <div class="toggle-group">
+            <button id="btnWalkToggle" class="btn" type="button">暂停漫步</button>
+            <button id="btnResetPos" class="btn" type="button">回到起点</button>
+          </div>
+          <div class="toggle-group" role="group" aria-label="相对论物理开关">
+            <button class="chip-toggle is-on" data-effect="aberration" type="button">光行差与特雷尔转动</button>
+            <button class="chip-toggle is-on" data-effect="doppler" type="button">多普勒频移</button>
+            <button class="chip-toggle is-on" data-effect="beaming" type="button">探照灯亮度</button>
+            <button class="chip-toggle is-on" data-effect="includeIrUv" type="button">红外/紫外连续谱</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="wood-card control-panel">
+        <div class="throttle-box">
+          <div class="throttle-head">
+            <span class="throttle-label">步行油门（当前光速 <strong id="cLabel">5.0 km/h</strong>）</span>
+            <span id="speedReadout" class="throttle-val">4.50 km/h</span>
+          </div>
+          <input id="speedSlider" type="range" min="0" max="4.95" step="0.05" value="4.50" aria-label="步行速度滑块" />
+          <div class="slider-scale">
+            <span>0 原地</span>
+            <span>2.5 (0.50c)</span>
+            <span>4.5 (0.90c)</span>
+            <span>4.95 (0.99c)</span>
+          </div>
+          <p id="statusNote" class="status-note"></p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-tile">
+            <span class="kpi-label">速度比 β / 洛伦兹 γ</span>
+            <span id="kpiBetaGamma" class="kpi-value val-sky">0.90c · 2.29×</span>
+            <span id="kpiSideAngle" class="kpi-sub">正侧方缩至前方 25.8°</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">100m 街道在你眼里</span>
+            <span id="kpiLength" class="kpi-value val-forest">43.6 m</span>
+            <span id="kpiLengthSub" class="kpi-sub">洛伦兹收缩掉 56.4 米</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">走完 100m 手表少走</span>
+            <span id="kpiTimeSaved" class="kpi-value val-terra">45.1 秒</span>
+            <span id="kpiClocks" class="kpi-sub">路人 80.0s vs 你 34.9s</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">前方蓝移 / 前后亮度比</span>
+            <span id="kpiDoppler" class="kpi-value val-honey">4.36×</span>
+            <span id="kpiHeadlight" class="kpi-sub">探照灯亮度比 6,859×</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="wood-card minimap-card">
+      <canvas id="minimapCanvas" aria-label="100米商店街俯视光锥与双时钟面板"></canvas>
+    </section>
+
+    <section class="wood-card bench-card">
+      <h2>五档步行速度相对论实测对照表（点击任意一行立即切换体验）</h2>
+      <div class="table-wrap">
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th>步行档位</th>
+              <th>速度比 β</th>
+              <th>洛伦兹 γ</th>
+              <th>100m 收缩至</th>
+              <th>街边时钟 → 你手表</th>
+              <th>100m 少老</th>
+              <th>前方蓝移 D</th>
+              <th>背后甩到眼前</th>
+            </tr>
+          </thead>
+          <tbody id="benchBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <a href="../../index.html">← 返回「懒人手工日志」作品墙</a> · 纯前端零外部依赖狭义相对论光锥与普朗克多普勒引擎
+    </footer>
+  </div>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

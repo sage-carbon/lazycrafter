@@ -3,6 +3,17 @@
   "version": 1,
   "items": [
     {
+      "issue": "004",
+      "slug": "004-relativity-walk-speed",
+      "title": "如果光速只有每小时 5 公里，你走在街上会看到什么？",
+      "category": "好奇心实验",
+      "audience": "对狭义相对论充满好奇但不想啃公式的普通人与学生党",
+      "mechanism": "纯前端过去光锥洛伦兹变换（光行差与特雷尔-彭罗斯转动）+ 细分双曲街景网格 + 相对论普朗克黑体多普勒频移 + 探照灯聚束 + 100 米双时钟时间膨胀对照与成绩单导出",
+      "path": "./apps/004-relativity-walk-speed/index.html",
+      "created_at": "2026-12-29",
+      "status": "ready"
+    },
+    {
       "issue": "003",
       "slug": "003-subscription-bleed-audit",
       "title": "隐形自动续费“吸血”体检表（单文件离线账本）",
