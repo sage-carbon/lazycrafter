@@ -1,0 +1,9 @@
+Third-Party Open Source Libraries Bundled Offline (Zero External CDN):
+
+1. pdf-lib v1.17.1 (vendor/pdf-lib.min.js)
+   Repository: https://github.com/Hopding/pdf-lib
+   License: MIT License
+
+2. pdfjs-dist v4.10.38 (vendor/pdf.min.mjs, vendor/pdf.worker.min.mjs, vendor/cmaps/*GB*.bcmap)
+   Repository: https://github.com/mozilla/pdf.js
+   License: Apache License 2.0

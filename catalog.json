@@ -3,6 +3,17 @@
   "version": 1,
   "items": [
     {
+      "issue": "005",
+      "slug": "005-invoice-a4-merger",
+      "title": "报销电子发票本地极速拼版与自动核对台",
+      "category": "反会员工具",
+      "audience": "月底和年底需要贴电子发票报销、不想开 PDF 会员也不敢把财务文件传网上的上班族",
+      "mechanism": "本地内联 pdf-lib（MIT）无损矢量 A4 拼版 + pdf.js（Apache-2.0）离线简体 CMap 解析与去白边检测 + GB 32100 税号校验 + 整数分重复票/错抬头自动核对与报销清单 PNG/CSV/PDF 导出",
+      "path": "./apps/005-invoice-a4-merger/index.html",
+      "created_at": "2026-12-30",
+      "status": "ready"
+    },
+    {
       "issue": "004",
       "slug": "004-relativity-walk-speed",
       "title": "如果光速只有每小时 5 公里，你走在街上会看到什么？",
