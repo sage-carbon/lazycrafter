@@ -227,7 +227,8 @@ function renderAuditAndKpis() {
   els.kpiTaxSub.textContent = `票面总税额 ${formatYuan(audit.taxAmount)}`;
 
   els.kpiPaper.textContent = `${plan.rawSheets}张 → ${plan.packedSheets}页`;
-  els.kpiPaperSub.textContent = `${plan.layoutLabel} · 省纸 ${plan.savedPercent}%`;
+  const shortLayout = plan.layoutLabel.replace(/^A4\s*/, '').replace(/[（(][^）)]+[）)]/, '');
+  els.kpiPaperSub.textContent = `${shortLayout} · 省纸 ${plan.savedPercent}%`;
 
   if (hasErr) {
     els.kpiRiskCard.className = 'kpi-card red';

@@ -210,7 +210,7 @@ export function renderSampleInvoiceCanvas(inv) {
   ctx.textAlign = 'left';
   ctx.fillStyle = '#6f5845';
   ctx.font = `600 12px ${FONT_SANS}`;
-  ctx.fillText(`备注：本地纯浏览器示例电子发票（文件：${inv.filename}）`, boxX + 4, bodyH - pad - 24);
+  ctx.fillText(`本地离线样票 · ${inv.filename}`, boxX + 4, bodyH - pad - 18);
 
   // 若为 A4 半页空白票，下半截故意留白并加极淡折痕提示（关闭「智能去白边」时视觉反差立现）
   if (isTall) {
@@ -362,7 +362,7 @@ export function renderDeskPreviewCanvas(canvas, state) {
   // 根据横竖 A4 比例动态匹配理想画布高度
   const availW = cssW - matPadX * 2;
   const desiredMatH = Math.round(availW * (pageMm.h / pageMm.w)) + matPadTop + matPadBot;
-  const cssH = headerH + Math.max(isCompact ? 290 : 380, Math.min(isCompact ? 470 : 560, desiredMatH));
+  const cssH = headerH + Math.max(isCompact ? 290 : 380, Math.min(isCompact ? 450 : 488, desiredMatH));
 
   canvas.width = Math.round(cssW * dpr);
   canvas.height = Math.round(cssH * dpr);
@@ -580,6 +580,7 @@ export function renderDeskPreviewCanvas(canvas, state) {
     }
 
     // 异常票据红框醒目提醒（放在右上角小角标，绝不挡金额）
+    // 状态角标严格放置在票面底部居中偏下（压在底边外框上），100% 避开票头、红章、票号、日期与金额
     const findings = audit.findingsById[pl.invoiceId] || [];
     const err = findings.find((f) => f.severity === 'error');
     const warn = findings.find((f) => f.severity === 'warn');
@@ -592,14 +593,17 @@ export function renderDeskPreviewCanvas(canvas, state) {
       ctx.restore();
 
       const tagLabel = err ? `⚠ ${err.label}` : `△ ${warn.label}`;
-      ctx.font = `800 ${isCompact ? 10 : 11}px ${FONT_SANS}`;
-      const tw = ctx.measureText(tagLabel).width + 12;
-      const th = isCompact ? 18 : 20;
-      const tx = Math.max(dx + 3, dx + dw - tw - 4);
-      const ty = dy + 4;
+      ctx.font = `800 ${isCompact ? 9.5 : 11}px ${FONT_SANS}`;
+      const tw = ctx.measureText(tagLabel).width + (isCompact ? 10 : 14);
+      const th = isCompact ? 16 : 19;
+      const tx = Math.round(dx + (dw - tw) / 2);
+      const ty = Math.min(paperY + paperH - th - 2, Math.round(dy + dh - th * 0.72));
       roundRectPath(ctx, tx, ty, tw, th, 9);
       ctx.fillStyle = err ? '#cf463e' : '#cf7a1b';
       ctx.fill();
+      ctx.strokeStyle = '#fffbf0';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
       ctx.fillStyle = '#fffbf0';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -609,13 +613,16 @@ export function renderDeskPreviewCanvas(canvas, state) {
       const pct = Math.round((inv.cropBounds?.trimmedAreaRatio || 0.5) * 100);
       const tagLabel = `已去${pct}%白边`;
       ctx.font = `800 ${isCompact ? 9.5 : 10.5}px ${FONT_SANS}`;
-      const tw = ctx.measureText(tagLabel).width + 10;
-      const th = isCompact ? 17 : 19;
-      const tx = Math.max(dx + 3, dx + dw - tw - 4);
-      const ty = dy + 4;
+      const tw = ctx.measureText(tagLabel).width + 12;
+      const th = isCompact ? 16 : 18;
+      const tx = Math.round(dx + (dw - tw) / 2);
+      const ty = Math.min(paperY + paperH - th - 2, Math.round(dy + dh - th * 0.72));
       roundRectPath(ctx, tx, ty, tw, th, 8);
       ctx.fillStyle = '#3a8b5c';
       ctx.fill();
+      ctx.strokeStyle = '#fffbf0';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
       ctx.fillStyle = '#fffbf0';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
