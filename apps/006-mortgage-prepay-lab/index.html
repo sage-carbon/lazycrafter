@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>房贷提前还贷真实推演沙盘 · 懒人手工 #006</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <a class="issue-pill" href="../../index.html">懒人手工 · #006</a>
+        <h1 class="brand-title">房贷提前还贷真实推演沙盘</h1>
+      </div>
+      <div id="topVerdictBadge" class="verdict-badge">计算中...</div>
+    </header>
+
+    <section class="preset-bar" id="presetBar" aria-label="一键场景预设"></section>
+
+    <main class="main-grid">
+      <aside class="panel" aria-label="贷款与理财参数台">
+        <div class="panel-head">
+          <h2 class="panel-title">贷款与还贷参数</h2>
+          <button type="button" class="mini-btn" id="resetPresetBtn">恢复预设</button>
+        </div>
+
+        <div class="field-group">
+          <div class="sub-box">
+            <div class="sub-box-title">
+              <span>双轨组合贷本金与利率</span>
+              <span id="loanTotalTag" class="val-pill">共 210 万</span>
+            </div>
+            <div class="two-col">
+              <label class="num-field">商贷本金(万)
+                <input type="number" id="commercialWan" min="0" max="1000" step="5" value="150" />
+              </label>
+              <label class="num-field">商贷利率(%)
+                <input type="number" id="commercialRate" min="0" max="9" step="0.05" value="3.85" />
+              </label>
+              <label class="num-field">公积金本金(万)
+                <input type="number" id="providentWan" min="0" max="500" step="5" value="60" />
+              </label>
+              <label class="num-field">公积金利率(%)
+                <input type="number" id="providentRate" min="0" max="6" step="0.05" value="2.85" />
+              </label>
+            </div>
+            <div class="two-col">
+              <label class="num-field">总期限(年)
+                <select id="termYears">
+                  <option value="30" selected>30 年 (360期)</option>
+                  <option value="25">25 年 (300期)</option>
+                  <option value="20">20 年 (240期)</option>
+                  <option value="15">15 年 (180期)</option>
+                  <option value="10">10 年 (120期)</option>
+                </select>
+              </label>
+              <div class="num-field">还款方式
+                <div class="seg-group" id="repayTypeGroup">
+                  <button type="button" class="seg-btn active" data-val="equal_payment">等额本息</button>
+                  <button type="button" class="seg-btn" data-val="equal_principal">等额本金</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-box">
+            <div class="sub-box-title">
+              <span>手头理财预期 &amp; 明年 LPR 变动</span>
+            </div>
+            <div class="slider-row">
+              <div class="slider-label">
+                <span>留现金理财年化</span>
+                <span id="investRateVal" class="val-pill">2.40%</span>
+              </div>
+              <input type="range" id="investRate" min="0" max="6" step="0.1" value="2.4" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-label">
+                <span>明年商贷 LPR 预期变化</span>
+                <span id="lprDeltaVal" class="val-pill">0 bp</span>
+              </div>
+              <input type="range" id="lprDeltaBps" min="-80" max="40" step="5" value="0" />
+            </div>
+          </div>
+
+          <div class="sub-box">
+            <div class="sub-box-title">
+              <span>提前还贷计划（支持分次滚雪球）</span>
+              <button type="button" class="mini-btn" id="addEventBtn">+ 加一次</button>
+            </div>
+            <div class="slider-row" id="quickPrepayBox">
+              <div class="slider-label">
+                <span>首笔提前还金额</span>
+                <span id="quickPrepayVal" class="val-pill">20 万</span>
+              </div>
+              <input type="range" id="quickPrepaySlider" min="5" max="120" step="1" value="20" />
+            </div>
+            <div class="slider-row" id="quickMonthBox">
+              <div class="slider-label">
+                <span>已还第几期（月）</span>
+                <span id="quickMonthVal" class="val-pill">第 36 期 (3年)</span>
+              </div>
+              <input type="range" id="quickMonthSlider" min="1" max="240" step="1" value="36" />
+            </div>
+            <div class="event-list" id="eventList"></div>
+          </div>
+
+          <div class="sub-box">
+            <div class="sub-box-title"><span>组合贷顺序 &amp; 违约金</span></div>
+            <div class="seg-group three" id="allocGroup">
+              <button type="button" class="seg-btn active" data-val="commercial_first">先还商贷</button>
+              <button type="button" class="seg-btn" data-val="proportional">按比例还</button>
+              <button type="button" class="seg-btn" data-val="provident_first">先还公积金</button>
+            </div>
+            <div class="two-col">
+              <label class="num-field">违约金比例(%)
+                <select id="penaltyRatePct">
+                  <option value="0" selected>0% (免违约金)</option>
+                  <option value="0.5">0.5%</option>
+                  <option value="1">1.0%</option>
+                  <option value="2">2.0%</option>
+                </select>
+              </label>
+              <label class="num-field">减月供省下现金
+                <select id="reduceSpendMode">
+                  <option value="reinvest" selected>全额定投理财</option>
+                  <option value="spend">日常改善花掉</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="stage-col">
+        <div class="panel">
+          <div class="canvas-frame">
+            <canvas id="dioramaCanvas" aria-label="暖木算账小屋推演状态画布"></canvas>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">30 年推演曲线与盈亏拐点</h2>
+            <div class="chart-tabs" id="chartTabs">
+              <button type="button" class="tab-btn active" data-mode="networth">净资产 PK</button>
+              <button type="button" class="tab-btn" data-mode="balance">剩余本金</button>
+              <button type="button" class="tab-btn" data-mode="sweep">理财拐点雷达</button>
+            </div>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="chartCanvas" aria-label="房贷提前还贷多路线对比曲线"></canvas>
+          </div>
+        </div>
+
+        <div class="alert-strip" id="alertStrip"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">四条路线同口径成绩单</h2>
+            <div class="action-bar">
+              <button type="button" class="btn-primary" id="exportPngBtn">生成体检单 PNG</button>
+              <button type="button" class="btn-secondary" id="exportCsvBtn">导出逐月明细 CSV</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="score-table">
+              <thead>
+                <tr>
+                  <th>路线策略</th>
+                  <th>累计总利息</th>
+                  <th>相对省息</th>
+                  <th>结清变化</th>
+                  <th>还后首月供</th>
+                  <th>同口径净胜负</th>
+                </tr>
+              </thead>
+              <tbody id="scoreTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="scorecard-modal" id="scorecardModal" hidden>
+    <div class="modal-card">
+      <div class="panel-head">
+        <h2 class="panel-title">房贷提前还贷体检单</h2>
+        <button type="button" class="mini-btn del" id="closeModalBtn">关闭</button>
+      </div>
+      <img id="scorecardPreviewImg" alt="房贷提前还贷体检成绩单预览" />
+      <div class="action-bar">
+        <a id="downloadPngLink" class="btn-primary" download="房贷提前还贷体检单_懒人手工006.png" style="text-decoration:none;">保存高清 PNG</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

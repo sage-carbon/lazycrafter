@@ -3,6 +3,17 @@
   "version": 1,
   "items": [
     {
+      "issue": "006",
+      "slug": "006-mortgage-prepay-lab",
+      "title": "房贷提前还贷真实推演沙盘（缩年限 vs 减月供 + 留现金理财拐点）",
+      "category": "生活算账",
+      "audience": "拿着年终奖或闲钱纠结提前还贷缩年限、减月供还是留现金买理财的房贷族",
+      "mechanism": "零依赖整数分商贷+公积金双轨逐月摊还引擎 + 同口径等现金流 30 年净资产会计 + 缩年限尾期自然结清 + LPR 阶梯重定价 + 二分法盈亏临界理财年化求解与 PNG/CSV 导出",
+      "path": "./apps/006-mortgage-prepay-lab/index.html",
+      "created_at": "2026-12-31",
+      "status": "ready"
+    },
+    {
       "issue": "005",
       "slug": "005-invoice-a4-merger",
       "title": "报销电子发票本地极速拼版与自动核对台",
