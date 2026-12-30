@@ -723,7 +723,7 @@ function drawSweepChart(ctx, result, padL, padT, plotW, plotH, isMobile) {
   ctx.fillStyle = '#d98a1a';
   ctx.fillText(isMobile ? '— 减月供' : '— 减月供净差', rx, padT + 50);
   ctx.fillStyle = '#cf463e';
-  ctx.fillText(`¦ 现${curR.toFixed(1)}%`, rx, padT + 74);
+  ctx.fillText(isMobile ? `¦ 现${curR.toFixed(1)}%` : `¦ 当前理财 ${curR.toFixed(1)}%`, rx, padT + 74);
 
   ctx.fillStyle = '#765c47';
   ctx.font = '600 11px "PingFang SC", sans-serif';
